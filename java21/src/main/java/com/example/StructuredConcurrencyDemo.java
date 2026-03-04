@@ -3,14 +3,14 @@ package com.example;
 import java.util.concurrent.StructuredTaskScope;
 
 /**
- * Structured Concurrency デモ (JEP 499)
+ * Structured Concurrency デモ (JEP 453)
  *
- * Java 24: 4th PREVIEW
+ * Java 21: 1st PREVIEW
  * Java 25: 5th PREVIEW (JEP 505) ─ API が大きく変わった!
  *
- * ★ Java 24 と Java 25 で最も大きなコードの違いがある機能 ★
+ * ★ Java 21 と Java 25 で最も大きなコードの違いがある機能 ★
  *
- * Java 24 API (このファイル):
+ * Java 21 API (このファイル):
  *   new StructuredTaskScope.ShutdownOnFailure()
  *   new StructuredTaskScope.ShutdownOnSuccess<T>()
  *
@@ -18,13 +18,17 @@ import java.util.concurrent.StructuredTaskScope;
  *   StructuredTaskScope.open()
  *   StructuredTaskScope.open(Joiner.allSuccessfulOrThrow())
  *   StructuredTaskScope.open(Joiner.anySuccessfulResultOrThrow())
+ *
+ * 設計思想の変化:
+ *   Java 21: コンストラクタでポリシー (ShutdownOn*) を指定
+ *   Java 25: static factory method + Joiner パターンで柔軟性を向上
  */
 public class StructuredConcurrencyDemo {
 
     public static void run() throws Exception {
 
         // --- パターン1: ShutdownOnFailure - いずれか失敗したら全キャンセル ---
-        System.out.println("  [Java 24 API] ShutdownOnFailure - 全タスク成功を待つ:");
+        System.out.println("  [Java 21 API] ShutdownOnFailure - 全タスク成功を待つ:");
         try (var scope = new StructuredTaskScope.ShutdownOnFailure()) {
             // fork でサブタスクを並行実行
             var userTask   = scope.fork(() -> fetchUser("user-123"));
@@ -40,11 +44,11 @@ public class StructuredConcurrencyDemo {
         }
 
         // --- パターン2: ShutdownOnSuccess - 最初に成功したらそれを使う (Race) ---
-        System.out.println("  [Java 24 API] ShutdownOnSuccess - 最速レスポンスを採用:");
+        System.out.println("  [Java 21 API] ShutdownOnSuccess - 最速レスポンスを採用:");
         try (var scope = new StructuredTaskScope.ShutdownOnSuccess<String>()) {
-            scope.fork(() -> slowFetch("プライマリDB",   80));
-            scope.fork(() -> slowFetch("セカンダリDB",   50));  // これが勝つ
-            scope.fork(() -> slowFetch("キャッシュ",    30));  // これが勝つ
+            scope.fork(() -> slowFetch("プライマリDB",  80));
+            scope.fork(() -> slowFetch("セカンダリDB",  50));
+            scope.fork(() -> slowFetch("キャッシュ",   30));  // これが勝つ
 
             scope.join();
             System.out.println("    採用結果: " + scope.result());

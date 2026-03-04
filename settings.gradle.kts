@@ -4,4 +4,4 @@ plugins {
 }
 
 rootProject.name = "java-version-comparison"
-include("java24", "java25")
+include("java21", "java25")

@@ -1,13 +1,13 @@
 package com.example;
 
 /**
- * Scoped Values デモ (JEP 487)
+ * Scoped Values デモ (JEP 446)
  *
- * Java 24: 4th PREVIEW → --enable-preview 必須
+ * Java 21: 1st PREVIEW → --enable-preview 必須
  * Java 25: JEP 506 として FINALIZED → フラグ不要!
  *
- * コードは Java 24/25 で全く同じ。
- * 違いはビルド設定 (java24/build.gradle.kts) の --enable-preview フラグのみ。
+ * コードは Java 21/25 で全く同じ。
+ * 違いはビルド設定 (java21/build.gradle.kts) の --enable-preview フラグのみ。
  *
  * ThreadLocal との違い:
  *   - ThreadLocal: 可変・どこからでも変更可能・スコープが不明確
