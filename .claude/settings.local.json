@@ -6,14 +6,14 @@
       "Bash(./gradlew :java25:compileJava)",
       "Bash(./gradlew :java24:run)",
       "Bash(./gradlew :java25:run)",
-      "Bash(git -C /Users/s-tanaka/project/java_sample log --oneline -5)",
-      "Bash(git -C /Users/s-tanaka/project/java_sample/.claude/worktrees/elated-faraday status)",
-      "Bash(git -C /Users/s-tanaka/project/java_sample/.claude/worktrees/elated-faraday diff --stat HEAD)",
       "Bash(git add README.md settings.gradle.kts java25/src/main/java/com/example/Main.java java25/src/main/java/com/example/VirtualThreadsDemo.java java21/)",
       "Bash(git rm -r java24/)",
       "Bash(git -C:*)",
       "Bash(gh pr:*)",
-      "Bash(brew list gh)"
+      "Bash(brew list gh)",
+      "Bash(./gradlew :java21:compileJava)",
+      "Bash(git stash:*)",
+      "Bash(./gradlew :java21:run)"
     ]
   }
 }
