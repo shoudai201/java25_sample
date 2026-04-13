@@ -43,12 +43,12 @@ public class PatternMatchingSwitchDemo {
         System.out.println("  [when] Guard 条件で詳細なパターン:");
         int[] numbers = { -10, 0, 1, 50, 100, 200 };
         for (int n : numbers) {
-            String category = switch (n) {
-                case int i when i < 0   -> "負の数: " + i;
-                case 0                  -> "ゼロ";
-                case int i when i <= 10 -> "小さな正の数: " + i;
-                case int i when i <= 100 -> "中程度: " + i;
-                default                 -> "大きな数: " + n;
+            String category = switch ((Integer) n) {
+                case Integer i when i < 0    -> "負の数: " + i;
+                case Integer i when i == 0   -> "ゼロ";
+                case Integer i when i <= 10  -> "小さな正の数: " + i;
+                case Integer i when i <= 100 -> "中程度: " + i;
+                default                      -> "大きな数: " + n;
             };
             System.out.println("    " + category);
         }
